@@ -1,0 +1,19 @@
+{
+  "name": "polyglot-persistence-projects-tasks",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "db:up": "docker compose up -d --wait",
+    "db:down": "docker compose down",
+    "db:reset": "docker compose down -v && docker compose up -d --wait",
+    "start": "node src/server.js",
+    "test": "LOG_SQL=0 node --test --test-concurrency=1 test/*.test.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "mongodb": "^7.10.0",
+    "pg": "^8.13.0"
+  }
+}
